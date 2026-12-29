@@ -1,0 +1,43 @@
+AbParatope Step 4 — corrected deep-QC supplemental report
+==============================================================
+Overall corrected supplemental verdict: PASS
+Checks passed: 20
+Checks failed: 0
+
+NUMERIC PARSING FIX
+--------------------
+CSV count fields stored as strings like '225.0' are now parsed as integer-valued numbers.
+The unresolved total is read from total_unresolved_antibody_positions_in_processed_structures.
+
+KEY POSITION TOTALS
+--------------------
+QC totals: {'manifest': 1580877, 'resolved': 1580877, 'unresolved': 0}
+Summary totals: {'manifest': 1580877, 'resolved': 1580877, 'unresolved': 0}
+Label rows: 1580877 (train=1307943, test=272934)
+
+CHAIN-MAPPING ISSUE COUNTS
+--------------------------
+{}
+
+ALL CHECKS
+----------
+PASS | processing status is complete | complete
+PASS | structure QC rows are unique by INSTANCE | rows=16415; unique=16415
+PASS | complex manifest rows are unique by INSTANCE | rows=16415; unique=16415
+PASS | QC and complex manifest INSTANCE sets match | QC-only=0; manifest-only=0
+PASS | eligible structure count is 7,684 | 7684
+PASS | eligible QC rows have consistent antibody/antigen chain mappings | mapping issues=0; categories={}
+PASS | eligible structures have zero antibody-position and amino-acid mismatches | mismatch issues=0; categories={}
+PASS | label files have the required core columns | column errors=0
+PASS | label rows remain in their official train/test files | wrong-split rows=0
+PASS | no complex occurs in both label splits | complexes in both splits=0
+PASS | all label rows belong to eligible QC structures | invalid rows=0
+PASS | per-complex residue label counts match structure QC | mismatched complexes=0; examples=[]
+PASS | label antibody and antigen chain IDs agree with structure QC | chain-linkage issues=0; examples=[]
+PASS | summary contains all three antibody-position totals | summary totals={'manifest': 1580877, 'resolved': 1580877, 'unresolved': 0}; keys={'manifest': 'total_manifest_antibody_positions_in_processed_structures', 'resolved': 'total_resolved_antibody_positions_in_processed_structures', 'unresolved': 'total_unresolved_antibody_positions_in_processed_structures'}
+PASS | QC per-complex manifest/resolved/unresolved totals match processing summary | QC={'manifest': 1580877, 'resolved': 1580877, 'unresolved': 0}; summary={'manifest': 1580877, 'resolved': 1580877, 'unresolved': 0}; parse_errors=[]
+PASS | manifest positions equal resolved plus unresolved positions | manifest=1580877; resolved=1580877; unresolved=0
+PASS | label rows equal resolved antibody positions | label rows=1580877; resolved positions=1580877
+PASS | training label-row total matches Step 4 run | 1307943
+PASS | test label-row total matches Step 4 run | 272934
+PASS | combined label-row total matches Step 4 run | 1580877

@@ -1,0 +1,105 @@
+{
+  "status": "COMPLETE",
+  "step": 9,
+  "analysis": "stratified post-hoc comparison of Step 7 sequence-only and Step 8 antigen-aware predictions",
+  "target": "contact_5_0A",
+  "test_residues": 272934,
+  "test_complexes": 1307,
+  "thresholds": {
+    "step7_validation_selected": 0.7599999999999999,
+    "step8_validation_selected": 0.7649999999999999
+  },
+  "chain_role_counts": {
+    "heavy": 160123,
+    "light": 112811
+  },
+  "region_counts": {
+    "FR3": 86870,
+    "FR1": 58081,
+    "FR2": 39798,
+    "CDR3": 31509,
+    "FR4": 24268,
+    "CDR1": 18943,
+    "CDR2": 13465
+  },
+  "overall_test_metrics": {
+    "n_residues": 272934.0,
+    "positive_residues": 29559.0,
+    "prevalence": 0.10830090791180286,
+    "step7_pr_auc": 0.5762867366062705,
+    "step8_pr_auc": 0.6026995424149001,
+    "delta_pr_auc": 0.02641280580862959,
+    "step7_roc_auc": 0.9351094395610684,
+    "step8_roc_auc": 0.9415060426794684,
+    "delta_roc_auc": 0.006396603118399957,
+    "step7_precision": 0.5027920532158668,
+    "step8_precision": 0.5235486922281617,
+    "delta_precision": 0.020756639012294853,
+    "step7_recall": 0.764572549815623,
+    "step8_recall": 0.8051693223722047,
+    "delta_recall": 0.040596772556581784,
+    "step7_specificity": 0.9081705187467899,
+    "step8_specificity": 0.9110056497175141,
+    "delta_specificity": 0.0028351309707241867,
+    "step7_f1": 0.60664626617276,
+    "step8_f1": 0.6345143832146951,
+    "delta_f1": 0.027868117041935148,
+    "step7_mcc": 0.5636622224604528,
+    "step8_mcc": 0.5973449754640474,
+    "delta_mcc": 0.03368275300359458,
+    "step7_balanced_accuracy": 0.8363715342812064,
+    "step8_balanced_accuracy": 0.8580874860448594,
+    "delta_balanced_accuracy": 0.02171595176365304,
+    "step7_brier": 0.10941208622947232,
+    "step8_brier": 0.10128428814439606,
+    "delta_brier": -0.008127798085076257,
+    "step7_log_loss": 0.3419029198547989,
+    "step8_log_loss": 0.31666222705454883,
+    "delta_log_loss": -0.025240692800250097,
+    "step7_fp_per_1000": 81.88426506041755,
+    "step8_fp_per_1000": 79.35618134787164,
+    "delta_fp_per_1000": -2.5280837125459072,
+    "step7_fn_per_1000": 25.49700660232877,
+    "step8_fn_per_1000": 21.100339276162003,
+    "delta_fn_per_1000": -4.396667326166767,
+    "step7_threshold": 0.7599999999999999,
+    "step8_threshold": 0.7649999999999999
+  },
+  "complex_bootstrap": [
+    {
+      "measure": "paired per-complex average-precision delta (Step8 - Step7)",
+      "n_complexes": 1306,
+      "mean_delta": 0.026100731390393553,
+      "median_delta": 0.014995577604394295,
+      "ci95_low": 0.022121201942088508,
+      "ci95_high": 0.030088918668452452,
+      "bootstrap_replicates": 2000
+    },
+    {
+      "measure": "paired per-complex MCC delta (Step8 - Step7)",
+      "n_complexes": 1307,
+      "mean_delta": 0.02833807534019006,
+      "median_delta": 0.04035149106531494,
+      "ci95_low": 0.024508826692434774,
+      "ci95_high": 0.032200322615941815,
+      "bootstrap_replicates": 2000
+    },
+    {
+      "measure": "paired per-complex recall delta (Step8 - Step7)",
+      "n_complexes": 1307,
+      "mean_delta": 0.039203793784271156,
+      "median_delta": 0.04999999999999993,
+      "ci95_low": 0.03385585287298034,
+      "ci95_high": 0.04485805334414569,
+      "bootstrap_replicates": 2000
+    }
+  ],
+  "checks_passed": 53,
+  "checks_total": 53,
+  "outputs": {
+    "stratified_metrics": "${PROJECT_ROOT}/artifacts/kaggle/step9/evaluation/step9_stratified_metrics.csv",
+    "per_complex_metrics": "${PROJECT_ROOT}/artifacts/kaggle/step9/evaluation/step9_per_complex_metrics.csv",
+    "complex_bootstrap_summary": "${PROJECT_ROOT}/artifacts/kaggle/step9/evaluation/step9_complex_bootstrap_summary.csv",
+    "report": "${PROJECT_ROOT}/artifacts/kaggle/step9/evaluation/step9_evaluation_report.md"
+  }
+}

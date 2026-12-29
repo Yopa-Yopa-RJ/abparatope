@@ -1,0 +1,125 @@
+{
+  "status": "COMPLETE",
+  "model": "sequence_context_embedding_mlp",
+  "target": "contact_5_0A",
+  "input_features": [
+    "aa_center_code",
+    "aa_m2_code",
+    "aa_m1_code",
+    "aa_p1_code",
+    "aa_p2_code",
+    "chain_role_code",
+    "imgt_region_code",
+    "imgt_position_int",
+    "imgt_position_known",
+    "relative_position",
+    "has_insertion"
+  ],
+  "targets_not_used_as_inputs": [
+    "contact_4_5A",
+    "contact_5_0A",
+    "contact_5_5A"
+  ],
+  "partitions": {
+    "train_rows": 1102870,
+    "validation_rows": 205073,
+    "test_rows": 272934,
+    "train_complexes": 5420,
+    "validation_complexes": 957,
+    "test_complexes": 1307
+  },
+  "training": {
+    "seed": 20261228,
+    "batch_size": 16384,
+    "max_epochs": 12,
+    "best_epoch": 12,
+    "epochs_run": 12,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "positive_train": 111923,
+    "negative_train": 990947,
+    "positive_weight": 8.853828078232356,
+    "early_stopping_metric": "validation average precision (PR-AUC)",
+    "best_validation_pr_auc": 0.6303268490833925
+  },
+  "threshold_policy": {
+    "selected_on": "validation only",
+    "selection_metric": "MCC",
+    "threshold": 0.7599999999999999,
+    "test_threshold_tuning_performed": false
+  },
+  "validation_metrics_at_0_5": {
+    "threshold": 0.5,
+    "average_precision_pr_auc": 0.6303268490833925,
+    "roc_auc": 0.9423344929324944,
+    "mcc": 0.5531758939298654,
+    "balanced_accuracy": 0.8801457905873041,
+    "precision": 0.4148034424598884,
+    "recall_sensitivity": 0.907426679280984,
+    "f1": 0.5693467485827917,
+    "tn": 156870,
+    "fp": 27063,
+    "fn": 1957,
+    "tp": 19183
+  },
+  "validation_metrics_at_selected_threshold": {
+    "threshold": 0.7599999999999999,
+    "average_precision_pr_auc": 0.6303268490833925,
+    "roc_auc": 0.9423344929324944,
+    "mcc": 0.5987201282595892,
+    "balanced_accuracy": 0.8505873569116301,
+    "precision": 0.5381393370201905,
+    "recall_sensitivity": 0.7779091769157994,
+    "f1": 0.6361825180370994,
+    "tn": 169819,
+    "fp": 14114,
+    "fn": 4695,
+    "tp": 16445
+  },
+  "official_test_metrics_at_0_5": {
+    "threshold": 0.5,
+    "average_precision_pr_auc": 0.5762867366062705,
+    "roc_auc": 0.9351094395610682,
+    "mcc": 0.5497295222257926,
+    "balanced_accuracy": 0.8808996244798539,
+    "precision": 0.4074338919925512,
+    "recall_sensitivity": 0.9252342772082953,
+    "f1": 0.5657399362872865,
+    "tn": 203599,
+    "fp": 39776,
+    "fn": 2210,
+    "tp": 27349
+  },
+  "official_test_metrics_at_validation_selected_threshold": {
+    "threshold": 0.7599999999999999,
+    "average_precision_pr_auc": 0.5762867366062705,
+    "roc_auc": 0.9351094395610682,
+    "mcc": 0.5636622224604528,
+    "balanced_accuracy": 0.8363715342812064,
+    "precision": 0.5027920532158668,
+    "recall_sensitivity": 0.764572549815623,
+    "f1": 0.60664626617276,
+    "tn": 221026,
+    "fp": 22349,
+    "fn": 6959,
+    "tp": 22600
+  },
+  "environment": {
+    "python": "3.13.16",
+    "pytorch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4"
+  },
+  "input_sha256": {
+    "train": "d33b8fd7e8825c4425edfe2712b714235d93d80344b8c0bfa7d53dee39bb9a94",
+    "validation": "9ccdf8b708ec8273821961fba841c40d561e948e93ca54a670537341e1c53d5a",
+    "test": "267b54e2c322382d9685b3dbac661da56b1233cfa35a3afe675481e9094ed066",
+    "complex_partition_manifest": "e2334acdc6eed34d08cad1d394ec6b2bb89bfcb888d1af3e3e1f6739f7488fb8"
+  },
+  "test_used_for_model_selection": false,
+  "notes": [
+    "Sequence-only baseline; no antigen distance, contact target, complex ID, or antigen structural feature is used as input.",
+    "The validation partition is connected-component grouped.",
+    "The official test set was not used for early stopping, checkpoint choice, or threshold selection."
+  ]
+}

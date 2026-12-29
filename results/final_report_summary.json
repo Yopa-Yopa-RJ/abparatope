@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "step": 10,
+  "purpose": "freeze research and generate final report",
+  "checks_total": 60,
+  "checks_passed": 60,
+  "checks_failed": 0,
+  "step7_test_pr_auc": 0.5762867366062705,
+  "step8_test_pr_auc": 0.6026995424149001,
+  "test_pr_auc_delta_step8_minus_step7": 0.02641280580862959,
+  "step7_test_roc_auc": 0.9351094395610682,
+  "step8_test_roc_auc": 0.9415060426794684,
+  "step7_test_mcc": 0.5636622224604528,
+  "step8_test_mcc": 0.5973449754640474,
+  "report": "artifacts/kaggle/step10/final_report/abparatope_final_research_report.md",
+  "artifact_manifest": "artifacts/kaggle/step10/final_report/abparatope_final_artifact_manifest.csv"
+}
